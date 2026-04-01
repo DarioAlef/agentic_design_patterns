@@ -26,10 +26,10 @@ class ReasoningDisplay:
 
     def display_all_steps(self, reasoning_steps: list):
         """Display all reasoning steps sequentially."""
-        self.formatter.print("\n[bold cyan]=== Reasoning Steps ===[/bold cyan]\n")
         for step in reasoning_steps:
             self.display_step(
                 step["step"],
                 step["name"],
                 step["thinking"]
             )
+            self.formatter.print("")  # Blank line between steps

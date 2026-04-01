@@ -21,8 +21,8 @@ class LearningDisplay:
     def display_analysis(self, analysis: str):
         """Display agent analysis."""
         self.formatter.display_panel(
-            "Analysis",
-            analysis[:300] + "..." if len(analysis) > 300 else analysis,
+            "Análise",
+            analysis,
             style=PANEL_STYLE_PRIMARY
         )
 

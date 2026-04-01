@@ -5,14 +5,14 @@ class AnalysisPrompts:
     """Templates centralizados de prompts para análise de código."""
 
     # Reasoning Agent Prompts (ReAct)
-    REASONING_BASE = "{context}\n\nInstrução: {instruction}\n\nForneça uma análise concisa e estruturada:"
+    REASONING_BASE = "{context}\n\nInstrução: {instruction}\n\nForneça uma análise concisa e estruturada usando APENAS bullet points. Sem tabelas, sem formatação de markdown complexa. Texto simples e legível."
 
     REASONING_STEPS = [
-        ("Análise Inicial", "Analise a estrutura do código e identifique os componentes principais"),
-        ("Análise de Segurança", "Identifique vulnerabilidades de segurança e riscos"),
-        ("Análise de Performance", "Identifique problemas de performance e ineficiências"),
-        ("Análise de Correção", "Identifique erros lógicos e bugs no código"),
-        ("Recomendações", "Forneça recomendações concretas para correções e melhorias")
+        ("Análise Inicial", "Analise a estrutura do código e identifique os componentes principais. Formato: bullet points claros, sem tabelas."),
+        ("Análise de Segurança", "Identifique vulnerabilidades de segurança e riscos. Para cada problema encontrado, descreva: O problema, Por que é perigoso, Como corrigir. Formato: bullet points simples."),
+        ("Análise de Performance", "Identifique problemas de performance e ineficiências. Para cada problema: O que é lento, Por que prejudica, Solução recomendada. Formato: texto estruturado, sem tabelas."),
+        ("Análise de Correção", "Identifique erros lógicos e bugs no código. Liste cada bug com: O que é, Por que é um problema, Como corrigir. Formato: bullet points claros."),
+        ("Recomendações", "Forneça recomendações concretas e práticas. Para cada correção recomendada: O que corrigir, Por que é importante, Código corrigido (snippet). Formato: texto simples e legível.")
     ]
 
     # Reasoning Agent Prompts (Short instructions)
@@ -23,13 +23,13 @@ class AnalysisPrompts:
     REASONING_RECOMMENDATIONS = REASONING_STEPS[4][1]
 
     # Learning Agent Prompts
-    LEARNING_BASE = "Analise este código Python:\n\n{code}\n\n{focus}\nForneça uma análise estruturada:"
+    LEARNING_BASE = "Analise este código Python:\n\n{code}\n\n{focus}\n\nForneça uma análise clara e legível usando APENAS bullet points. Sem tabelas. Responda de forma direta e objetiva."
 
     # Evaluation Agent Prompts
     EVALUATION_ANALYSIS = (
         "Analise este código Python procurando por bugs, problemas de segurança e problemas de performance:\n\n"
         "{code}\n\n"
-        "Forneça uma análise abrangente com exemplos específicos:"
+        "Forneça uma análise clara usando apenas bullet points. Sem tabelas ou formatação complexa. Seja direto e objetivo."
     )
 
     EVALUATION_JUDGE = """Você é um especialista em revisão de código. Avalie a qualidade desta análise de código.
