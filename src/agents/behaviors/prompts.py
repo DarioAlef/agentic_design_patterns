@@ -1,18 +1,18 @@
-"""Analysis Prompts: Templates centralizados para prompts."""
+"""Analysis Prompts: Templates centralizados para prompts em português do Brasil."""
 
 
 class AnalysisPrompts:
-    """Centralized prompt templates for code analysis."""
+    """Templates centralizados de prompts para análise de código."""
 
-    # Reasoning Agent Prompts
-    REASONING_BASE = "{context}\n\nInstruction: {instruction}\n\nProvide a concise, structured analysis:"
-    
+    # Reasoning Agent Prompts (ReAct)
+    REASONING_BASE = "{context}\n\nInstrução: {instruction}\n\nForneça uma análise concisa e estruturada:"
+
     REASONING_STEPS = [
-        ("Initial Analysis", "Analyze the code structure and identify components"),
-        ("Security Analysis", "Identify security vulnerabilities and risks"),
-        ("Performance Analysis", "Identify performance issues and inefficiencies"),
-        ("Correctness Analysis", "Identify logical errors and bugs"),
-        ("Recommendations", "Provide concrete recommendations for fixes and improvements")
+        ("Análise Inicial", "Analise a estrutura do código e identifique os componentes principais"),
+        ("Análise de Segurança", "Identifique vulnerabilidades de segurança e riscos"),
+        ("Análise de Performance", "Identifique problemas de performance e ineficiências"),
+        ("Análise de Correção", "Identifique erros lógicos e bugs no código"),
+        ("Recomendações", "Forneça recomendações concretas para correções e melhorias")
     ]
 
     # Reasoning Agent Prompts (Short instructions)
@@ -23,38 +23,38 @@ class AnalysisPrompts:
     REASONING_RECOMMENDATIONS = REASONING_STEPS[4][1]
 
     # Learning Agent Prompts
-    LEARNING_BASE = "Analyze this Python code:\n\n{code}\n\n{focus}\nProvide a structured analysis:"
+    LEARNING_BASE = "Analise este código Python:\n\n{code}\n\n{focus}\nForneça uma análise estruturada:"
 
     # Evaluation Agent Prompts
     EVALUATION_ANALYSIS = (
-        "Analyze this Python code for bugs, security issues, and performance problems:\n\n"
+        "Analise este código Python procurando por bugs, problemas de segurança e problemas de performance:\n\n"
         "{code}\n\n"
-        "Provide a comprehensive analysis with specific examples:"
+        "Forneça uma análise abrangente com exemplos específicos:"
     )
 
-    EVALUATION_JUDGE = """You are a code review expert. Evaluate the quality of this code analysis.
+    EVALUATION_JUDGE = """Você é um especialista em revisão de código. Avalie a qualidade desta análise de código.
 
-Original Code:
+Código Original:
 {code}
 
-Analysis:
+Análise:
 {analysis}
 
 {ground_truth}
 
-Rate the analysis on these dimensions (0-10 scale):
-1. Completeness: Did it find all major issues?
-2. Accuracy: Are the identified issues correct?
-3. Clarity: Is the explanation clear and well-structured?
-4. Actionability: Are recommendations concrete and useful?
+Avalie a análise nestas dimensões (escala 0-10):
+1. Completude: Encontrou todos os problemas principais?
+2. Precisão: Os problemas identificados estão corretos?
+3. Clareza: A explicação é clara e bem estruturada?
+4. Acionabilidade: As recomendações são concretas e úteis?
 
-Respond in JSON format:
+Responda em formato JSON:
 {{
-    "completeness": <score>,
-    "accuracy": <score>,
-    "clarity": <score>,
-    "actionability": <score>,
-    "feedback": "<brief feedback>"
+    "completude": <pontuação>,
+    "precisao": <pontuação>,
+    "clareza": <pontuação>,
+    "acionabilidade": <pontuação>,
+    "feedback": "<feedback breve>"
 }}
 """
 

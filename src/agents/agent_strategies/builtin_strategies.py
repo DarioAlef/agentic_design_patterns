@@ -4,53 +4,53 @@ from src.agents.agent_strategies.base_strategy import Strategy
 
 
 class SecurityFirstStrategy(Strategy):
-    """Strategy focused on security vulnerabilities."""
+    """Estratégia focada em vulnerabilidades de segurança."""
 
     def __init__(self):
         super().__init__(
-            name="Security-First",
-            description="Prioritize security vulnerabilities and risks",
+            name="Segurança em Primeiro Lugar",
+            description="Priorize vulnerabilidades de segurança e riscos",
             focus="security"
         )
 
     def get_prompt_enhancement(self) -> str:
         return (
-            "FOCUS ON: Security vulnerabilities, data leaks, injection attacks, "
-            "insecure authentication, unsafe operations. Prioritize security issues."
+            "FOCO EM: Vulnerabilidades de segurança, vazamento de dados, ataques de injeção, "
+            "autenticação insegura, operações perigosas. Priorize problemas de segurança."
         )
 
 
 class PerformanceFirstStrategy(Strategy):
-    """Strategy focused on performance issues."""
+    """Estratégia focada em problemas de performance."""
 
     def __init__(self):
         super().__init__(
-            name="Performance-First",
-            description="Prioritize performance issues and inefficiencies",
+            name="Performance em Primeiro Lugar",
+            description="Priorize problemas de performance e ineficiências",
             focus="performance"
         )
 
     def get_prompt_enhancement(self) -> str:
         return (
-            "FOCUS ON: Performance bottlenecks, O(n²) algorithms, inefficient queries, "
-            "memory leaks, unnecessary loops. Prioritize optimization opportunities."
+            "FOCO EM: Gargalos de performance, algoritmos O(n²), consultas ineficientes, "
+            "vazamento de memória, loops desnecessários. Priorize oportunidades de otimização."
         )
 
 
 class CompletenessStrategy(Strategy):
-    """Balanced strategy covering all aspects."""
+    """Estratégia balanceada cobrindo todos os aspectos."""
 
     def __init__(self):
         super().__init__(
-            name="Completeness",
-            description="Balanced analysis covering all aspects equally",
+            name="Completude",
+            description="Análise balanceada cobrindo todos os aspectos igualmente",
             focus="complete"
         )
 
     def get_prompt_enhancement(self) -> str:
         return (
-            "ANALYZE: All aspects equally - security, performance, correctness, style. "
-            "Provide comprehensive feedback on bugs, vulnerabilities, and improvements."
+            "ANALISE: Todos os aspectos igualmente - segurança, performance, correção, estilo. "
+            "Forneça feedback abrangente sobre bugs, vulnerabilidades e melhorias."
         )
 
 
