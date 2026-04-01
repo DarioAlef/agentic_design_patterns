@@ -42,19 +42,30 @@ Análise:
 
 {ground_truth}
 
-Avalie a análise nestas dimensões (escala 0-10):
-1. Completude: Encontrou todos os problemas principais?
-2. Precisão: Os problemas identificados estão corretos?
-3. Clareza: A explicação é clara e bem estruturada?
-4. Acionabilidade: As recomendações são concretas e úteis?
+INSTRUÇÕES CRÍTICAS:
+1. Avalie APENAS nestas dimensões (escala 0-10):
+   - Completude: Encontrou todos os problemas principais? (0=nenhum, 10=todos)
+   - Precisão: Os problemas identificados estão corretos? (0=todos errados, 10=todos corretos)
+   - Clareza: A explicação é clara e bem estruturada? (0=confusa, 10=excelente)
+   - Acionabilidade: As recomendações são concretas e úteis? (0=vaga, 10=prática)
 
-Responda em formato JSON:
+2. RETORNE APENAS O JSON ABAIXO, SEM NENHUM OUTRO TEXTO:
+
 {{
-    "completude": <pontuação>,
-    "precisao": <pontuação>,
-    "clareza": <pontuação>,
-    "acionabilidade": <pontuação>,
-    "feedback": "<feedback breve>"
+    "completude": <número 0-10>,
+    "precisao": <número 0-10>,
+    "clareza": <número 0-10>,
+    "acionabilidade": <número 0-10>,
+    "feedback": "<comentário breve sobre a qualidade>"
+}}
+
+EXEMPLO DE RESPOSTA CORRETA:
+{{
+    "completude": 8,
+    "precisao": 9,
+    "clareza": 7,
+    "acionabilidade": 8,
+    "feedback": "Análise bem estruturada, encontrou a maioria dos problemas"
 }}
 """
 

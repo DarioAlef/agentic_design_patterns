@@ -29,16 +29,28 @@ class ResponseParser:
         try:
             # Tentativa 1: Assumir que é JSON puro
             return json.loads(text)
-        except json.JSONDecodeError:
+        except json.JSONDecodeError as e:
             pass
 
         try:
-            # Tentativa 2: Procurar por objeto JSON entre chaves
+            # Tentativa 2: Procurar por objeto JSON entre chaves (greedy - pega tudo)
             match = re.search(r'\{[\s\S]*\}', text)
             if match:
                 json_str = match.group()
                 return json.loads(json_str)
         except (json.JSONDecodeError, AttributeError):
+            pass
+
+        try:
+            # Tentativa 3: Procurar por objeto JSON mais conservador
+            matches = re.findall(r'\{[^{}]*\}', text)
+            if matches:
+                for json_str in matches:
+                    try:
+                        return json.loads(json_str)
+                    except json.JSONDecodeError:
+                        continue
+        except Exception:
             pass
 
         # Fallback: retornar default
