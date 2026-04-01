@@ -28,5 +28,5 @@ PANEL_STYLE_SUCCESS = "green"
 PANEL_STYLE_WARNING = "yellow"
 PANEL_STYLE_ERROR = "red bold"
 
-# Max display length
-TRUNCATE_LENGTH = 300
+# Max display length (set high to show full reasoning)
+TRUNCATE_LENGTH = 10000

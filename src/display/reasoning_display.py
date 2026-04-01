@@ -16,7 +16,7 @@ class ReasoningDisplay:
             f"Step {step_num}: {title}",
             content,
             style=PANEL_STYLE_PRIMARY,
-            truncate=True
+            truncate=False
         )
 
     def display_summary(self, result: dict):
