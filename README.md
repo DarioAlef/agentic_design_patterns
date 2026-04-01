@@ -89,25 +89,25 @@ This runs all three patterns on the example code and displays results.
 #### Demo 1: Reasoning Techniques
 ```bash
 # Analyze a single file with step-by-step reasoning
-python main.py reasoning --file examples/buggy_code.py
+python main.py reasoning --file src/examples/buggy_code.py
 
 # Analyze security issues
-python main.py reasoning --file examples/security_issues.py
+python main.py reasoning --file src/examples/security_issues.py
 
 # Analyze performance problems
-python main.py reasoning --file examples/performance_issues.py
+python main.py reasoning --file src/examples/performance_issues.py
 ```
 
 #### Demo 2: Learning and Adaptation
 ```bash
 # Interactive mode: provides feedback after each analysis
-python main.py learning --file examples/buggy_code.py --interactive
+python main.py learning --file src/examples/buggy_code.py --interactive
 
 # Non-interactive mode: runs without asking for feedback
-python main.py learning --file examples/buggy_code.py --no-interactive
+python main.py learning --file src/examples/buggy_code.py --no-interactive
 
 # Multiple rounds: same file analyzed multiple times with learning
-python main.py learning --file examples/buggy_code.py --rounds 3
+python main.py learning --file src/examples/buggy_code.py --rounds 3
 ```
 
 #### Demo 3: Evaluation and Monitoring
@@ -116,7 +116,7 @@ python main.py learning --file examples/buggy_code.py --rounds 3
 python main.py evaluation
 
 # Analyze a specific file
-python main.py evaluation --file examples/security_issues.py
+python main.py evaluation --file src/examples/security_issues.py
 
 # Analyze multiple files
 python main.py evaluation --num-tasks 5
@@ -132,7 +132,7 @@ python main.py compare
 
 ## 📚 Example Files
 
-The `examples/` directory contains code samples for analysis:
+The `src/examples/` directory contains code samples for analysis:
 
 - **buggy_code.py**: Common bugs (SQL injection, infinite loops, null checks, resource leaks)
 - **security_issues.py**: Security vulnerabilities (unsafe pickle, command injection, hardcoded credentials)
@@ -147,7 +147,7 @@ agentic-design-patterns/
 ├── main.py                          # CLI entry point
 ├── pyproject.toml                   # Dependencies and project config
 ├── .env                             # Configuration (GROQ_API_KEY)
-├── examples/
+├── src/examples/
 │   ├── buggy_code.py               # Code with common bugs
 │   ├── security_issues.py           # Security vulnerabilities
 │   └── performance_issues.py        # Performance problems
@@ -191,10 +191,10 @@ agentic-design-patterns/
 
 ### Add Your Own Code
 
-1. **Create a Python file** in `examples/` with the code you want analyzed
+1. **Create a Python file** in `src/examples/` with the code you want analyzed
 2. **Run the analysis**:
    ```bash
-   python main.py reasoning --file examples/my_code.py
+   python main.py reasoning --file src/examples/my_code.py
    ```
 
 ### Modify Agent Behavior
@@ -257,7 +257,7 @@ GROQ_MODEL=gemma-7b-it
 
 **Error: File not found**
 - Use absolute paths or paths relative to the project root
-- Example: `python main.py reasoning --file examples/buggy_code.py`
+- Example: `python main.py reasoning --file src/examples/buggy_code.py`
 
 **Rate limit errors**
 - Groq provides generous free tier limits
