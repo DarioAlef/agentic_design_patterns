@@ -77,9 +77,10 @@ class Formatter:
         bar = "█" * filled + "░" * empty
         return f"{label}: {bar} {percentage:.0%}"
 
-    def display_panel(self, title: str, content: str, style: str = PANEL_STYLE_PRIMARY):
+    def display_panel(self, title: str, content: str, style: str = PANEL_STYLE_PRIMARY,
+                      expand: bool = False, truncate: bool = False):
         """Display a panel directly to console."""
-        self.console.print(self.panel(title, content, style))
+        self.console.print(self.panel(title, content, style, expand, truncate))
 
     def display_table(self, title: str, metrics: dict, style: str = PANEL_STYLE_PRIMARY):
         """Display a table directly to console."""

@@ -430,17 +430,17 @@ Console Output
 **P: Qual agente escolher para minha apresentação?**
 R: Use `learning --interactive` para mostrar adaptação ao vivo, ou `compare` para mostrar diferenças.
 
-**P: Posso trocar de modelo LLM?**
-R: Sim! Edite `src/config.py` e mude `GROQ_MODEL`. Ou modifique `LLMClient` para usar outro provider.
-
 **P: Como adiciono novos exemplos?**
 R: Crie arquivo em `examples/` e use: `python main.py reasoning --file examples/meu_arquivo.py`
 
 **P: Os resultados são determinísticos?**
 R: Não, há variação porque é LLM. Ajuste `TEMPERATURE` em `src/utils/constants.py` para mais/menos variedade.
 
+**P: Qual modelo LLM é usado?**
+R: O projeto usa `openai/gpt-oss-120b` em todas as chamadas para garantir testes precisos focados na metodologia agêntica, não no modelo.
+
 **P: Quanto custa usar o projeto?**
-R: Groq oferece tier gratuito com limite. Após isso, preços acessíveis. Veja [console.groq.com](https://console.groq.com).
+R: A disponibilidade e custo dependem do provedor de API (Groq). Verifique a documentação do seu provedor.
 
 ---
 
