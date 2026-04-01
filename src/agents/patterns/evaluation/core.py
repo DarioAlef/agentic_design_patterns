@@ -15,7 +15,7 @@ class EvaluationAgent(BaseAgent):
 
     def __init__(self):
         super().__init__(groq_client, name="EvaluationAgent")
-        self.llm_client = LLMClient(groq_client, GROQ_MODEL)
+        self.llm_client = LLMClient(groq_client, GROQ_MODEL, verbose=False)
         self.analyzer = CodeAnalyzer(self.llm_client)
         self.judge = LLMJudge(self.llm_client)
         self.display = EvaluationDisplay()

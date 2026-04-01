@@ -21,12 +21,8 @@ class ReasoningDisplay:
 
     def display_summary(self, result: dict):
         """Display analysis summary with metrics."""
-        metrics = {
-            "Total Steps": result["total_iterations"],
-            "Execution Time": f"{result['execution_time_seconds']:.2f}s",
-            "Pattern": result["pattern"]
-        }
-        self.formatter.display_table("ReAct Analysis Summary", metrics)
+        self.formatter.print(f"\n[bold green]✓ Analysis Complete[/bold green]")
+        self.formatter.print(f"[dim]Total Steps: {result['total_iterations']} | Pattern: {result['pattern']}[/dim]\n")
 
     def display_all_steps(self, reasoning_steps: list):
         """Display all reasoning steps sequentially."""

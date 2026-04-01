@@ -15,7 +15,7 @@ class LearningAgent(BaseAgent):
 
     def __init__(self):
         super().__init__(groq_client, name="LearningAgent")
-        self.llm_client = LLMClient(groq_client, GROQ_MODEL)
+        self.llm_client = LLMClient(groq_client, GROQ_MODEL, verbose=False)
         self.strategy_manager = StrategyManager()
         self.feedback_processor = FeedbackProcessor()
         self.display = LearningDisplay()

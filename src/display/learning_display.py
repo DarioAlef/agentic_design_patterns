@@ -28,14 +28,8 @@ class LearningDisplay:
 
     def display_summary(self, result: dict):
         """Display learning session summary."""
-        metrics = {
-            "Pattern": result["pattern"],
-            "Strategy Used": result["strategy_used"]["name"],
-            "Exploration Rate": f"{result['exploration_rate']:.1%}",
-            "Execution Time": f"{result['execution_time_seconds']:.2f}s",
-            "Knowledge Base Size": str(len(result.get("knowledge_base", {})))
-        }
-        self.formatter.display_table("Learning Agent Summary", metrics)
+        self.formatter.print(f"\n[bold green]✓ Learning Complete[/bold green]")
+        self.formatter.print(f"[dim]Strategy: {result['strategy_used']['name']} | Exploration Rate: {result['exploration_rate']:.0%}[/dim]\n")
 
     def display_feedback_prompt(self):
         """Display feedback request."""

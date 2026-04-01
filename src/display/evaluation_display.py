@@ -31,22 +31,15 @@ class EvaluationDisplay:
 
     def display_execution_metrics(self, result: dict):
         """Display execution metrics."""
-        metrics_dict = {
-            "Execution Time": f"{result['execution_time_seconds']:.2f}s",
-            "Tokens (est.)": str(result['tokens_estimated']),
-            "Judge Score": f"{result['judge_evaluation']['overall_score']:.2f}"
-        }
-        self.formatter.display_table("Execution Metrics", metrics_dict)
+        self.formatter.print(f"\n[bold green]✓ Judge Evaluation Complete[/bold green]")
+        judge_score = result['judge_evaluation']['overall_score']
+        self.formatter.print(f"[dim]Judge Score: {judge_score:.0%} | Pattern: {result['pattern']}[/dim]\n")
 
     def display_summary(self, result: dict):
         """Display evaluation summary."""
-        metrics_dict = {
-            "Pattern": result["pattern"],
-            "Execution Time": f"{result['execution_time_seconds']:.2f}s",
-            "Tokens (est.)": str(result['tokens_estimated']),
-            "Judge Score": f"{result['judge_evaluation']['overall_score']:.2f}"
-        }
-        self.formatter.display_table("Evaluation Summary", metrics_dict)
+        self.formatter.print(f"\n[bold green]✓ Evaluation Complete[/bold green]")
+        judge_score = result['judge_evaluation']['overall_score']
+        self.formatter.print(f"[dim]Judge Score: {judge_score:.0%}[/dim]\n")
 
     def display_aggregated_metrics(self, metrics_summary: dict, evaluations: list):
         """Display aggregated metrics across all evaluations."""
