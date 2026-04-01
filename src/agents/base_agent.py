@@ -2,7 +2,7 @@
 
 from abc import ABC, abstractmethod
 from typing import Dict, Any
-from .utils.logger import Logger
+from src.utils.logger import Logger
 
 
 class BaseAgent(ABC):
